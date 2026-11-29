@@ -382,3 +382,5 @@ footer nav{display:flex;gap:18px}
 .orbgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
 .orbgrid .orb{position:relative;max-width:none;margin:0;transform:none!important}
 @media (max-width:900px){.orbgrid{grid-template-columns:1fr 1fr}}
+
+@media (min-width:901px){.mentors div:last-child{grid-column:auto}}
