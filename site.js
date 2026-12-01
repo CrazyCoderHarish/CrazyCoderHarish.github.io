@@ -4,6 +4,13 @@
 
   /* ---------- patent data (from published Indian patent applications) ---------- */
   var P = [
+    {no:'202641138698', dt:'27 Nov 2026', cat:'FinTech', c:'#0a84ff',
+     t:'Gateway Apparatus and Method for Estimating Response Probability Between Automated Trading Agents Using Secret Delay Realizations',
+     s:'Tells whether one AI trading agent is reacting to another, without ever seeing its code.',
+     d:['Markets are increasingly run by automated agents, and regulators want to know which rivals an agent responds to and in which price direction. Timing alone can’t tell, because agents react to the same news at almost the same moment, and many agents are black boxes.',
+        'A gateway between the market-data source and the agents adds a small, secret, randomized delay to each participant’s price updates, different for every recipient. Common-information updates share one delay, so they can’t create false links. A correlator relates each agent’s response times to the delays it actually received, giving a calibrated probability that agent A responds to participant B’s price rises or cuts. A sham delay that is drawn but never applied gives a built-in null reference.',
+        'A secure element commits to the secret seed before measurement and reveals it afterwards so auditors can reproduce every result. In simulation, coordinated-pair detection reached an AUC of 0.96 to 0.99 under low and high news-driven confounding.'],
+     w:'Danush P (original idea), Tanya Paul A, Pratham R, Shanmukh Bollam; Dr. Jayakumar K (mentor)'},
     {no:'202641137254', dt:'17 Nov 2026', cat:'Hardware Security', c:'#7a5cff',
      t:'Volatile Analog Disclosure Ledger Apparatus and Method for Pre-Emission Control of Cumulative Re-Identification',
      s:'A tamper-resistant analog memory that stops your uploads to AI services from adding up to your identity.',
