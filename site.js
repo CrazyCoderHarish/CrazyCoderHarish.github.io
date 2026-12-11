@@ -4,6 +4,13 @@
 
   /* ---------- patent data (from published Indian patent applications) ---------- */
   var P = [
+    {no:'202641141852', dt:'Dec 2026', cat:'Sustainability', c:'#00a37a',
+     t:'System and Method for Identifying Polymers of Carbon-Pigmented Plastic Articles by Pigment EPR',
+     s:'Sorts black e-waste plastics by polymer by reading the carbon black itself.',
+     d:['Black plastics are a large share of e-waste, and after density separation HIPS, ABS, PC/ABS and PC still sink together. Near-infrared sorting fails because carbon black absorbs almost all NIR light, and mid-infrared, terahertz and Raman methods read only the outermost micrometres, which paint, dust and ageing distort.',
+        'The carbon black becomes the sensor. Its EPR signal broadens with the local oxygen level, so when the gas at an article’s surface is switched, for example from air to nitrogen, the oxygen front moving inward reveals the polymer, not the pigment. Measuring heads along a conveyor tunnel take EPR spectra over time, each floating on its own nitrogen film, with resonators whose sensitivity decays with depth at a rate set by the conductor period, so depth information comes without a field gradient.',
+        'A diffusion model fitted to the spectra gives each article’s oxygen transport coefficient, with gain, offset and pigment response fitted as free parameters so pigment grade and thickness don’t matter. Optional gated NIR heating adds the activation energy of diffusion as a second fingerprint, and unreliable articles are set aside for manual sorting rather than misassigned.'],
+     w:'Dr. Kavitha Sambasivam, Deepak R, Eraiyanbu B, Vasunthra Thamarai'},
     {no:'202641141850', dt:'4 Dec 2026', cat:'Instrumentation', c:'#00a37a',
      t:'Pressure-Clamped Apparatus for Characterizing Interfacial Detachment of Fine Powders Using Modulated Body Force',
      s:'Turns the centuries-old “does it float?” test for fine powders into a mass-calibrated measurement.',
