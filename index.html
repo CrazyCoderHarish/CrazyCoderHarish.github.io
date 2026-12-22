@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=1797934301">
-<script src="site.js?v=1797934301" defer></script>
+<link rel="stylesheet" href="style.css?v=1797935428">
+<script src="site.js?v=1797935428" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ponharish Kumar J","url":"https://ponharish007.cv/","image":"https://ponharish007.cv/img/ponharish.jpg","description":"Electronics and Communication Engineering student and inventor","affiliation":{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology, Vellore"},"sameAs":["https://www.linkedin.com/in/ponharish-kumar-j-919bb4393/"]}</script>
 </head>
 <body>
@@ -142,12 +142,31 @@
   </div>
 </section>
 
-<section class="dark pad">
-  <div class="wrap center">
-    <h2 class="h-l" data-r>Let’s build<br><span class="serif accent">what’s next.</span></h2>
-    <p class="lede" data-r data-d="1" style="margin-top:20px">Open to research collaborations, internships and hard measurement problems.</p>
-    <div class="links" data-r data-d="2"><a class="btn" href="about.html#contact">Get in touch</a><a class="more" href="about.html">More about me</a></div>
+<section class="dark pad" id="problem">
+  <div class="wrap pbox">
+    <div>
+      <span class="eyebrow" data-r>The problem box</span>
+      <h2 class="h-l" data-r data-d="1">Tell me something<br><span class="serif accent">that doesn’t work.</span></h2>
+      <p class="lede" data-r data-d="2" style="margin-top:20px">A tap that always drips. A form nobody understands. A machine everyone hits to start. It might become the next thing I build.</p>
+      <div class="links" data-r data-d="3"><a class="more" href="about.html#contact">Or just say hello</a></div>
+    </div>
+    <form class="slip-wrap" id="pform" action="mailto:ponharish2007@gmail.com" method="get" data-r data-d="1">
+      <input type="hidden" name="subject" value="A problem for your box">
+      <div class="slip">
+        <label for="p-what">What doesn’t work?</label>
+        <textarea id="p-what" name="body" rows="4" maxlength="900" placeholder="The street light outside my house turns on at noon." aria-describedby="p-err"></textarea>
+        <p class="p-err" id="p-err" role="alert"></p>
+        <fieldset><legend>Where do you see it?</legend>
+          <label><input type="radio" name="place" value="At home"><span>Home</span></label><label><input type="radio" name="place" value="At college"><span>College</span></label><label><input type="radio" name="place" value="At work"><span>Work</span></label><label><input type="radio" name="place" value="On the road"><span>Road</span></label><label><input type="radio" name="place" value="In a factory"><span>Factory</span></label>
+        </fieldset>
+      </div>
+      <div class="box"><i class="slot" aria-hidden="true"></i>
+        <div class="b-row"><button type="submit" class="btn">Drop it in</button><button type="button" class="b-alt" id="p-gmail">Use Gmail</button><button type="button" class="b-alt" id="p-copy">Copy text</button></div>
+        <p id="p-say" aria-live="polite">This opens an email to me with your problem written in. Nothing is sent until you press send.</p>
+      </div>
+    </form>
   </div>
+  <p class="wrap p-note">Please leave out anything secret, or an idea you want to patent yourself.</p>
 </section>
 </main>
 

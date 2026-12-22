@@ -362,6 +362,36 @@
       }).catch(function(){ clearTimeout(fail); mo.classList.remove('wait'); });
     }
 
+    /* ---------- problem box: writes an email, stores nothing ---------- */
+    var pf = $('pform');
+    if (pf){
+      var what = $('p-what'), say = $('p-say'), err = $('p-err'), TO = 'ponharish2007@gmail.com', SUB = 'A problem for your box';
+      var letter = function(){
+        var t = what.value.trim(); if (!t){ err.textContent = 'Write the problem first. One line is enough.'; what.setAttribute('aria-invalid','true'); what.focus(); return ''; }
+        var at = pf.querySelector('input[name=place]:checked');
+        return 'Hi Ponharish,\n\nHere is something that doesn’t work:\n\n' + t + (at ? '\n\nWhere: ' + at.value : '') + '\n';
+      };
+      what.addEventListener('input', function(){ err.textContent = ''; what.removeAttribute('aria-invalid'); });
+      var drop = function(){ pf.classList.remove('drop'); void pf.offsetWidth; pf.classList.add('drop'); setTimeout(function(){ pf.classList.remove('drop'); }, reduce ? 0 : 1700); };
+      pf.addEventListener('submit', function(e){
+        e.preventDefault(); var b = letter(); if (!b) return; drop();
+        setTimeout(function(){
+          location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(SUB) + '&body=' + encodeURIComponent(b);
+          say.textContent = 'Your email app should be open now. Press send there to finish. If nothing opened, use Gmail or copy the text.';
+        }, reduce ? 0 : 750);
+      });
+      $('p-gmail').addEventListener('click', function(){
+        var b = letter(); if (!b) return;
+        window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + encodeURIComponent(SUB) + '&body=' + encodeURIComponent(b), '_blank', 'noopener'); drop();
+        say.textContent = 'Gmail opened in a new tab. Press send there to finish.';
+      });
+      $('p-copy').addEventListener('click', function(){
+        var b = letter(); if (!b) return;
+        var ok = function(){ say.textContent = 'Copied. Paste it into a message to ' + TO + '.'; }, no = function(){ what.select(); say.textContent = 'Select the text, copy it and send it to ' + TO + '.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b).then(ok, no); else no();
+      });
+    }
+
     /* ---------- Water Gate illustration ---------- */
     var demo = $('gate');
     if (demo){
