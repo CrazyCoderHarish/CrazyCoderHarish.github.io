@@ -3,35 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Patents — Ponharish Kumar J</title>
-<meta name="description" content="Ponharish Kumar J: ECE student at VIT Vellore and inventor with 25 published patent applications across sensing, hardware security, healthcare AI and sustainability.">
-<meta property="og:title" content="Patents — Ponharish Kumar J">
-<meta property="og:image" content="img/portrait.jpg">
+<title>Patents | Ponharish Kumar J</title>
+<meta name="description" content="Search and read plain-language summaries of 25 published Indian patent applications by Ponharish Kumar J and co-inventors, across 13 technical fields.">
+<link rel="canonical" href="https://ponharish007.cv/patents.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ponharish Kumar J">
+<meta property="og:title" content="Patents | Ponharish Kumar J">
+<meta property="og:description" content="Search and read plain-language summaries of 25 published Indian patent applications by Ponharish Kumar J and co-inventors, across 13 technical fields.">
+<meta property="og:url" content="https://ponharish007.cv/patents.html">
+<meta property="og:image" content="https://ponharish007.cv/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ponharish Kumar J, inventor and ECE student at VIT Vellore">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;450;500;600;650;700;750;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796962419">
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="site.js?v=1796962419" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=1797928266">
+<script src="site.js?v=1797928266" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html"><i></i>Ponharish Kumar J</a>
-    <button class="burger" aria-label="Menu"><span></span><span></span></button>
-    <ul class="tabs">
+    <nav aria-label="Main">
+    <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><span></span><span></span></button>
+    <ul class="tabs" id="tabs">
       <li><a href="index.html">Overview</a></li>
       <li><a href="index.html#profile">Profile</a></li>
-      <li><a href="patents.html">Patents</a></li>
+      <li><a href="patents.html" class="on" aria-current="page">Patents</a></li>
+      <li><a href="water-gate.html">Water Gate</a></li>
       <li><a href="work.html">Work</a></li>
       <li><a href="speaking.html">Speaking</a></li>
       <li><a href="about.html">About</a></li>
       <li><a class="pill" href="about.html#contact">Contact</a></li>
     </ul>
+    </nav>
   </div>
 </header>
-<main>
+<main id="main">
 <section class="phero dark center">
   <div class="wrap">
     <span class="eyebrow" data-r>Patents</span>
@@ -43,14 +57,22 @@
 <section class="paper pad-s">
   <div class="wrap">
     <div class="stats">
-      <div class="stat" data-r><b data-count="25">0</b><span>Published applications</span></div>
-      <div class="stat" data-r data-d="1"><b data-count="13">0</b><span>Technical fields</span></div>
-      <div class="stat" data-r data-d="2"><b data-count="34">0<sup>+</sup></b><span>Co-inventors and mentors</span></div>
-      <div class="stat" data-r data-d="3"><b data-count="10">0</b><span>Months, March to December 2026</span></div>
+      <div class="stat" data-r><b data-count="25">25</b><span>Published applications</span></div>
+      <div class="stat" data-r data-d="1"><b data-count="13">13</b><span>Technical fields</span></div>
+      <div class="stat" data-r data-d="2"><b data-count="34">34</b><span>Co-inventors and mentors</span></div>
+      <div class="stat" data-r data-d="3"><b data-count="9">9</b><span>Faculty mentors</span></div>
     </div>
-    <div class="chips" id="chips"></div>
+    <h2 class="sr">All patents</h2>
+    <div class="tools" role="search">
+      <input id="q" type="search" placeholder="Search patents, people or numbers" aria-label="Search patents" autocomplete="off">
+      <select id="sort" aria-label="Sort patents"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="field">By field</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by field"></div>
+    <p class="count" id="count" role="status"></p>
+    <noscript><p>The patent list needs JavaScript to load.</p></noscript>
     <div class="grid3" id="pgrid"></div>
-    <p class="center" style="color:var(--muted);margin-top:40px;font-size:.92rem">Application numbers are from the Indian Patent Office. Summaries are plain-language descriptions of each published application.</p>
+    <div class="show-more"><button type="button" class="ghost" id="more" hidden>Show all</button></div>
+    <p class="center" style="color:var(--muted);margin-top:40px;font-size:.92rem">Application numbers and dates are from the Indian Patent Office. Each card shows the publication date where I have it, and the filing date otherwise. Summaries are plain-language descriptions of each published application.</p>
   </div>
 </section>
 
@@ -76,26 +98,16 @@
       <div class="step" data-r><span class="n">01</span><h3>Find the gap</h3><p>Start from a real failure: a reading that drifts, a chip that lies, a filter that dies early.</p></div>
       <div class="step" data-r data-d="1"><span class="n">02</span><h3>Kill it early</h3><p>Search prior art hard. If it already exists, drop it or find the part that doesn’t.</p></div>
       <div class="step" data-r data-d="2"><span class="n">03</span><h3>Prove the mechanism</h3><p>Model and simulate until the physics, not the wording, carries the novelty.</p></div>
-      <div class="step" data-r data-d="3"><span class="n">04</span><h3>Draft & file</h3><p>Write the specification and claims with mentors, then file through VIT’s IPR cell.</p></div>
+      <div class="step" data-r data-d="3"><span class="n">04</span><h3>Draft and file</h3><p>Write the specification and claims with mentors, then file through VIT’s IPR cell.</p></div>
     </div>
   </div>
 </section>
 </main>
 
-<div class="sheet" id="sheet" aria-modal="true" role="dialog">
-  <div class="scrim" data-close></div>
-  <div class="panel"><button class="x" data-close aria-label="Close">✕</button><div class="body"></div></div>
-</div>
-
-
-<div class="sheet" id="sheet" aria-modal="true" role="dialog">
-  <div class="scrim" data-close></div>
-  <div class="panel"><button class="x" data-close aria-label="Close">✕</button><div class="body"></div></div>
-</div>
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Ponharish Kumar J · Vellore, India</span>
-    <nav><a href="patents.html">Patents</a><a href="work.html">Work</a><a href="speaking.html">Speaking</a><a href="mailto:ponharish2007@gmail.com">Email</a><a href="https://www.linkedin.com/in/ponharish-kumar-j-919bb4393/" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <nav aria-label="Footer"><a href="patents.html">Patents</a><a href="water-gate.html">Water Gate</a><a href="work.html">Work</a><a href="speaking.html">Speaking</a><a href="mailto:ponharish2007@gmail.com">Email</a><a href="https://www.linkedin.com/in/ponharish-kumar-j-919bb4393/" target="_blank" rel="noopener">LinkedIn</a></nav>
   </div>
 </footer>
 </body>
