@@ -335,21 +335,21 @@
     /* ---------- title card: small photos fly in and form the portrait ---------- */
     var mo = $('mosaic');
     if (mo && !reduce && !document.hidden && window.scrollY < 200){
-      var pic = mo.querySelector('img'), raw = mo.dataset.tiles.split(','), PAD = .25, cvs = document.createElement('canvas');
+      var pic = mo.querySelector('img'), raw = mo.dataset.tiles.split(','), PAD = .45, cvs = document.createElement('canvas');
       mo.classList.add('wait');
       var fail = setTimeout(function(){ mo.classList.remove('wait'); }, 6000);
       (pic.decode ? pic.decode() : Promise.resolve()).then(function(){
-        var bw = mo.clientWidth, bh = mo.clientHeight, dp = Math.min(1.5, window.devicePixelRatio||1), z = bw/1536, x = cvs.getContext('2d'), T = [], i;
+        var bw = mo.clientWidth, bh = mo.clientHeight, dp = Math.min(1.5, window.devicePixelRatio||1), G = 96, U = pic.naturalWidth/G, z = bw/pic.naturalWidth, x = cvs.getContext('2d'), T = [], i;
         cvs.width = bw*(1+2*PAD)*dp; cvs.height = bh*(1+2*PAD)*dp; cvs.setAttribute('aria-hidden','true'); mo.appendChild(cvs);
         for (i=0; i<raw.length; i+=3){
-          var s = raw[i+2]*24, px = raw[i]*24, py = raw[i+1]*24, ux = (px+s/2)/1536-.5, uy = (py+s/2)/1728-.52, far = Math.hypot(ux,uy), an = Math.atan2(uy,ux) + (Math.random()-.5)*1.6, r = .35+Math.random()*.5;
+          var s = raw[i+2]*U, px = raw[i]*U, py = raw[i+1]*U, ux = (px+s/2)/(G*U)-.5, uy = (py+s/2)/(G*U)-.4, far = Math.hypot(ux,uy), an = Math.atan2(uy,ux) + (Math.random()-.5)*1.6, r = .35+Math.random()*.5;
           T.push({x:px, y:py, s:s, dx:Math.cos(an)*r*bw, dy:Math.sin(an)*r*bh, a:(Math.random()-.5)*2.4, t:Math.max(0,.75-far)*.75+Math.random()*.45});
         }
         T.sort(function(p,q){ return p.t-q.t; });
         var t0 = null;
         var frame = function(now){
           if (t0 === null) t0 = now; var t = (now-t0)/1000, busy = false;
-          x.setTransform(dp,0,0,dp,0,0); x.clearRect(0,0,bw*1.5,bh*1.5);
+          x.setTransform(dp,0,0,dp,0,0); x.clearRect(0,0,bw*2,bh*2);
           T.forEach(function(p){
             var k = Math.min(1, Math.max(0,(t-p.t)/1.15)); if (k < 1) busy = true; if (k <= 0) return;
             var e = 1-Math.pow(1-k,4), q = 1-e, w = p.s*z*(1+q*1.3), cx = bw*PAD+(p.x+p.s/2)*z+p.dx*q, cy = bh*PAD+(p.y+p.s/2)*z+p.dy*q, c = Math.cos(p.a*q), n = Math.sin(p.a*q);
