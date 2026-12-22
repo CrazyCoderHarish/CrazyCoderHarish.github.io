@@ -573,8 +573,5 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10
 .self{max-width:440px;width:100%;justify-self:center;border-radius:var(--r);overflow:hidden}
 .self img{width:100%;height:auto}
 
-.now{display:flex;align-items:baseline;gap:10px;margin-top:30px;font-size:clamp(1.05rem,1.5vw,1.2rem);color:#a1a1a6;max-width:36ch;line-height:1.45}
-.now b{color:#f5f5f7;font-weight:600}
-.now i{flex:none;width:9px;height:9px;border-radius:50%;background:#ff5a36;transform:translateY(-1px);animation:beat 2.4s ease-out infinite}
-@keyframes beat{0%{box-shadow:0 0 0 0 rgba(255,90,54,.55)}70%,100%{box-shadow:0 0 0 11px rgba(255,90,54,0)}}
-@media (max-width:900px){.now{text-align:left;margin-top:22px}}
+.hero.title .line5{margin-top:26px;font-size:clamp(1.3rem,2.1vw,1.7rem);max-width:none;letter-spacing:-.02em}
+.line5 b{color:#f5f5f7;font-weight:600}
