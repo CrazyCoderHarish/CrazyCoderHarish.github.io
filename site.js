@@ -336,11 +336,16 @@
     var rot = $('rot');
     if (rot && !reduce){
       var list = rot.dataset.words.split('|'), wi = 0;
-      setInterval(function(){
-        if (document.hidden) return;
+      /* one step starts only when the last has finished, so a busy computer never leaves the word hidden */
+      var turn = function(){
+        if (document.hidden){ setTimeout(turn, 1000); return; }
         rot.classList.add('out');
-        setTimeout(function(){ wi = (wi+1)%list.length; rot.textContent = list[wi]; rot.classList.remove('out'); }, 420);
-      }, 2400);
+        setTimeout(function(){
+          wi = (wi+1)%list.length; rot.textContent = list[wi];
+          requestAnimationFrame(function(){ rot.classList.remove('out'); setTimeout(turn, 2600); });
+        }, 420);
+      };
+      setTimeout(turn, 2600);
     }
 
     /* ---------- live signal waveform, drawn only while visible ---------- */
