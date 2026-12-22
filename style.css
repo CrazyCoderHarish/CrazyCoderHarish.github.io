@@ -509,3 +509,32 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10
 .v-btns button{white-space:nowrap;flex:0 0 auto}
 @media (max-width:700px){.v-btns button{flex:1 1 auto}}
 .center .thumbs{justify-content:center}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:50px}
+.cert{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);padding:28px 28px 18px;transition:transform .35s var(--ease),box-shadow .5s var(--ease)}
+.cert:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(0,0,0,.08)}
+.cert.s3{grid-column:span 3}.cert.s2{grid-column:span 2}
+.cimg{height:150px;margin-bottom:22px}
+.cimg img{height:150px;width:auto;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 8px 22px rgba(0,0,0,.1)}
+.cert .k{font-size:.8rem;font-weight:650;color:var(--accent-d)}
+.cert h3{font-size:1.3rem;letter-spacing:-.025em;line-height:1.18;margin:8px 0}
+.cert p{color:var(--muted);font-size:1rem;margin-bottom:auto;padding-bottom:6px}
+.cert .more{font-size:.98rem}
+.ul{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.cert.s2,.cert.s3{grid-column:1/-1}}
+
+/* live test floor */
+.v-demo{flex:1 1 100%}
+.v-demo #v-say{text-align:center;color:#f5f5f7;font-weight:500;min-height:3em;margin:14px auto;max-width:60ch}
+.v-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.v-steps li{border-top:3px solid #3a3a3c;padding-top:8px;color:#a1a1a6;font-size:.92rem;font-weight:600;transition:border-color .3s,color .3s}
+.v-steps li.past{border-color:#ffb340;color:#d2d2d7}
+.v-steps li.now{border-color:var(--accent);color:#fff}
+.v-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.v-row button{font:inherit;font-weight:500;height:44px;border-radius:12px;border:1px solid #6e6e73;background:#1d1d1f;color:#f5f5f7;padding:0 16px;cursor:pointer;white-space:nowrap}
+.v-row button.go{background:#cc3d1f;border-color:#cc3d1f;font-weight:600;min-width:104px}
+.v-row button[aria-pressed=true]{background:#f5f5f7;color:var(--ink)}
+.v-row dl{display:flex;gap:26px;margin-left:auto}
+.v-row dt{font-size:.8rem;color:#a1a1a6}.v-row dd{font-size:1.35rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.4em}
+@media (max-width:700px){.v-row button{flex:1 1 auto}.v-row dl{width:100%;margin:8px 0 0;justify-content:space-between}}

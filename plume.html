@@ -22,9 +22,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=1797928266">
-<script src="site.js?v=1797928266" defer></script>
-<script src="plume3d.js?v=1797928266" defer></script>
+<link rel="stylesheet" href="style.css?v=1797929275">
+<script src="site.js?v=1797929275" defer></script>
+<script src="plume3d.js?v=1797929275" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,6 @@
       <li><a href="index.html">Overview</a></li>
       <li><a href="index.html#profile">Profile</a></li>
       <li><a href="patents.html">Patents</a></li>
-      <li><a href="water-gate.html">Water Gate</a></li>
       <li><a href="work.html" class="on">Work</a></li>
       <li><a href="speaking.html">Speaking</a></li>
       <li><a href="about.html">About</a></li>
@@ -51,12 +50,12 @@
   <div class="wrap center">
     <span class="eyebrow" data-r>PLUME · HackBattle ’26 finalist</span>
     <h1 class="h-xl" data-r data-d="1">Follow<br><span class="serif accent">the leak.</span></h1>
-    <p class="lede" data-r data-d="2" style="margin-top:26px">A rover that hunts for a hidden gas leak, shuts it off and checks that it’s really gone. Turn it around and take it apart.</p>
+    <p class="lede" data-r data-d="2" style="margin-top:26px">A rover that hunts for a hidden gas leak, shuts it off and checks that it’s really gone. Take it apart, then hide a leak and watch it search.</p>
   </div>
   <div class="wrap">
     <h2 class="sr">3D model</h2>
     <div class="v-tabs" role="group" aria-label="Choose a model">
-      <button type="button" class="chip on" data-model="rover" aria-pressed="true">Rover</button><button type="button" class="chip" data-model="arena" aria-pressed="false">Test floor</button><button type="button" class="chip" data-model="gas" aria-pressed="false">Gas cloud</button><button type="button" class="chip" data-model="chance" aria-pressed="false">Detection map</button>
+      <button type="button" class="chip on" data-model="rover" aria-pressed="true">Rover</button><button type="button" class="chip" data-model="arena" aria-pressed="false">Live test floor</button>
     </div>
     <div class="viewer" id="viewer"><img src="img/plume-rover.webp" width="542" height="392" alt="3D design model of the PLUME rover"><div class="v-tip" id="v-tip" hidden></div></div>
     <p class="v-text" id="v-text" aria-live="polite">Two driven wheels and a front caster. The top deck carries the Pi 5, ESP32, camera and gas sensor. About 248 × 235 × 155 mm.</p>
@@ -65,10 +64,16 @@
         <label for="v-open">Take it apart<input id="v-open" type="range" min="0" max="100" value="0"></label>
         <label for="v-part">Find a part<select id="v-part"><option value="">Show everything</option></select></label>
       </div>
+      <div class="v-demo" id="v-demo" hidden>
+        <ol class="v-steps"><li data-step>Search</li><li data-step>Drive in</li><li data-step>Shut off</li><li data-step>Verify</li></ol>
+        <p id="v-say" aria-live="polite"></p>
+        <div class="v-row"><button type="button" id="v-play" class="go">Start</button><button type="button" id="v-new">New leak</button><button type="button" id="v-fast" aria-pressed="false">3× speed</button>
+          <dl><div><dt>Sniffs</dt><dd id="v-n">0</dd></div><div><dt>Hits</dt><dd id="v-h">0</dd></div><div><dt>Certainty</dt><dd id="v-c">0%</dd></div></dl></div>
+      </div>
       <div class="v-btns"><button type="button" id="v-spin" aria-pressed="false">Auto-turn</button><button type="button" id="v-in" aria-label="Zoom in">+</button><button type="button" id="v-out" aria-label="Zoom out">−</button><button type="button" id="v-reset">Reset</button></div>
     </div>
     <noscript><p class="v-text">The interactive model needs JavaScript.</p></noscript>
-    <p class="v-note">These are design models. Dimensions are estimates, and the gas cloud and detection map come from a simulation.</p>
+    <p class="v-note">The rover is a design model with estimated dimensions. The hunt is a simulation with simplified gas, running live in your browser.</p>
   </div>
 </section>
 
@@ -101,7 +106,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Ponharish Kumar J · Vellore, India</span>
-    <nav aria-label="Footer"><a href="patents.html">Patents</a><a href="water-gate.html">Water Gate</a><a href="work.html">Work</a><a href="speaking.html">Speaking</a><a href="mailto:ponharish2007@gmail.com">Email</a><a href="https://www.linkedin.com/in/ponharish-kumar-j-919bb4393/" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <nav aria-label="Footer"><a href="patents.html">Patents</a><a href="work.html">Work</a><a href="speaking.html">Speaking</a><a href="mailto:ponharish2007@gmail.com">Email</a><a href="https://www.linkedin.com/in/ponharish-kumar-j-919bb4393/" target="_blank" rel="noopener">LinkedIn</a></nav>
   </div>
 </footer>
 </body>
