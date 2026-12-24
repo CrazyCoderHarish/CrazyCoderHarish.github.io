@@ -15,6 +15,13 @@
 
   /* ---------- patent data. filed = filing date, pub = publication date ---------- */
   var P = [
+    {no:'202641150043', pub:'Dec 2026', cat:'Smart Buildings',
+     t:'Elevator Group Control System and Method Scheduling Passenger-Intent Sensing from Car-Specific Stop-Commitment Deadlines',
+     s:'Lifts that look for passengers only while a car can still stop for them.',
+     d:['A normal lift reacts only when someone presses the button. Cameras and depth sensors can spot people walking up, but working out who will actually board is costly, and the answer often comes when no car can use it. A moving car can accept a new stop only until a certain moment, and every extra stop delays the people already waiting or riding.',
+        'Here, the motion of each car decides when to look and when to act. For every car, the controller works out the last moment a stop is still possible, even while the car is speeding up. It asks for one more look at a person only if the answer can arrive in time and is worth its cost. Before adding a stop, it compares every registered passenger’s trip with and without it, and refuses if anyone would be delayed too much.',
+        'It sits above existing certified car controllers and never touches the drive, doors or safety chain. If a sensor or link fails, the lifts go back to normal service. In simulation, waiting times matched fixed-rate sensing with 91 to 97% fewer intent checks, and no accepted stop turned out to be impossible.'],
+     w:'Dr. Kavitha Sambasivam, Deepak R, Eraiyanbu B, Vasunthra Thamarai'},
     {no:'202641141852', pub:'Dec 2026', cat:'Sustainability',
      t:'System and Method for Identifying Polymers of Carbon-Pigmented Plastic Articles by Pigment EPR',
      s:'Sorts black e-waste plastics by polymer by reading the carbon black itself.',
