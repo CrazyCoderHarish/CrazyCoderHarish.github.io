@@ -604,3 +604,4 @@ button.btn{border:0;font-family:inherit;cursor:pointer}
 @keyframes post{0%{transform:none}42%,62%{transform:translateY(105%)}63%{transform:translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
 @media (max-width:900px){.pbox{grid-template-columns:1fr;gap:44px}}
 @media (max-width:480px){.slip{margin:0 12px -14px;padding:24px 20px 36px}.box{padding:40px 20px 24px}.b-row .btn{width:100%;justify-content:center}.b-alt{flex:1}}
+@media (min-width:901px){.mentors div:last-child:nth-child(3n+2){grid-column:span 2}.mentors div:last-child:nth-child(3n+1){grid-column:span 3}}
